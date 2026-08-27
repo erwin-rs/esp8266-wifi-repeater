@@ -1,0 +1,21 @@
+# ESP8266 Turbo Wi-Fi Repeater & NAT Router
+
+> High-throughput (~5 Mbps) and ultra-low latency Wi-Fi range extender firmware for ESP8266 (ESP-12E/F, NodeMCU, Wemos D1 Mini) with 160MHz LwIP NAPT and a modern responsive Captive Web Portal.
+
+## Technical Architecture & Design Decisions
+- **Framework:** C++ with Arduino Core on Espressif ESP8266 platform.
+- **CPU Clock:** 160 MHz (`board_build.f_cpu = 160000000L`) to maximize packet translation throughput.
+- **Network Engine:** lwIP v2 Layer-3 Network Address and Port Translation (NAPT) via `ip_napt_init()` and `ip_napt_enable_no(SOFTAP_IF, 1)`.
+- **Channel Synchronization:** Auto-detects upstream station channel (`WiFi.channel()`) and binds the SoftAP to the exact same channel, eliminating single-radio channel-switching hopping and reducing ping jitter.
+- **RF Low-Latency:** Disables modem sleep at SDK level (`wifi_set_sleep_type(NONE_SLEEP_T)` + `WiFi.setSleepMode(WIFI_NONE_SLEEP)`).
+- **Web UI & Captive Portal:** Asynchronous AJAX Wi-Fi scanner, mobile-friendly dark mode UI, real-time live RSSI, and captive portal auto-redirects (`generate_204`, `hotspot-detect.html`).
+- **Storage:** EEPROM with magic number and CRC-like checksum verification.
+
+## Installation & Flashing
+- Precompiled binary: `firmware/esp8266_turbo_repeater.bin`
+- Flash command: `esptool.py --port /dev/ttyUSB0 --baud 460800 write_flash --flash_size 4MB --flash_freq 80m --flash_mode dio 0x00000 firmware/esp8266_turbo_repeater.bin`
+- Build from source: `pio run -t upload`
+
+## Default Configuration
+- Setup SoftAP SSID: `ESP8266-Repeater-Setup`
+- Setup Web URL: `http://192.168.4.1`
