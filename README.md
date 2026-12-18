@@ -54,7 +54,7 @@ Precompiled binaries are provided in the [`firmware/`](firmware/) directory.
 #### Linux / macOS:
 ```bash
 # Clone the repository
-git clone https://github.com/fedeclavero/esp8266-wifi-repeater.git
+git clone https://github.com/erwin-rs/esp8266-wifi-repeater.git
 cd esp8266-wifi-repeater
 
 # Run the flash script (specify port if not /dev/ttyUSB0)
